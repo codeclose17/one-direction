@@ -1,0 +1,37 @@
+<div class="content-scroll">
+  <div class="week-nav">
+    <button class="btn-date-arrow" (click)="goToPrevWeek()" aria-label="Previous week">‹</button>
+    <div class="section-subtitle week-nav-label">{{ week.summary }}{{ week.isCurrentWeek ? ' · This week' : '' }}</div>
+    <button class="btn-date-arrow" [disabled]="week.isCurrentWeek" (click)="goToNextWeek()" aria-label="Next week">›</button>
+  </div>
+
+  <div class="glance-list">
+    @for (day of week.days; track day.date) {
+      <div class="glance-card" (click)="openDay(day.date)">
+        <div class="glance-header">
+          <span class="glance-day-label">{{ day.label }}</span>
+          <span class="glance-date">{{ day.date.slice(5) }}</span>
+        </div>
+
+        <div class="glance-row">
+          <span class="glance-tag" [class.glance-tag-on]="day.walkRun">Walk/Run</span>
+          <span class="glance-tag" [class.glance-tag-on]="day.exercise">Exercise</span>
+        </div>
+        @if (day.moveNote) {
+          <div class="glance-note">{{ day.moveNote }}</div>
+        }
+
+        <div class="glance-row">
+          <span class="glance-time"><span class="times-icon wake-icon">↑</span>{{ formatTime(day.wakeUpTime) }}</span>
+          <span class="glance-time"><span class="times-icon wind-icon">↓</span>{{ formatTime(day.windDownTime) }}</span>
+        </div>
+        @if (day.wakeNote) {
+          <div class="glance-note">↑ {{ day.wakeNote }}</div>
+        }
+        @if (day.windNote) {
+          <div class="glance-note">↓ {{ day.windNote }}</div>
+        }
+      </div>
+    }
+  </div>
+</div>

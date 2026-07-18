@@ -1,0 +1,77 @@
+<div class="counter-display">
+  <div class="date-nav">
+    <button class="btn-date-arrow" (click)="goToPrevDay()" aria-label="Previous day">‹</button>
+    <div class="date-nav-center">
+      <div class="date-nav-label">{{ dateLabel }}</div>
+      <input
+        type="date"
+        class="date-nav-input"
+        [max]="todayStr"
+        [value]="selectedDate"
+        (change)="onDatePicked($event)"
+      />
+    </div>
+    <button class="btn-date-arrow" [disabled]="!canGoForward" (click)="goToNextDay()" aria-label="Next day">›</button>
+  </div>
+
+  <div class="entry-section">
+    <div class="section-title">Move</div>
+    <div class="toggle-row">
+      <button class="toggle-btn" [class.toggle-active]="walkRun" (click)="toggleWalkRun()">
+        <span class="toggle-check">{{ walkRun ? '✓' : '' }}</span>
+        Walk / Run
+      </button>
+      <button class="toggle-btn" [class.toggle-active]="exercise" (click)="toggleExercise()">
+        <span class="toggle-check">{{ exercise ? '✓' : '' }}</span>
+        Exercise
+      </button>
+    </div>
+    <input
+      type="text"
+      class="note-input"
+      placeholder="Note"
+      maxlength="50"
+      [value]="moveNote"
+      (input)="onMoveNoteChange($event)"
+    />
+    <div class="note-count">{{ moveNote.length }}/{{ noteMax }}</div>
+  </div>
+
+  <div class="entry-section">
+    <div class="section-title">Wake-up time</div>
+    <input
+      type="time"
+      class="config-input"
+      [value]="wakeUpTime"
+      (change)="onWakeUpChange($event)"
+    />
+    <input
+      type="text"
+      class="note-input"
+      placeholder="Note"
+      maxlength="50"
+      [value]="wakeNote"
+      (input)="onWakeNoteChange($event)"
+    />
+    <div class="note-count">{{ wakeNote.length }}/{{ noteMax }}</div>
+  </div>
+
+  <div class="entry-section">
+    <div class="section-title">Wind-down time</div>
+    <input
+      type="time"
+      class="config-input"
+      [value]="windDownTime"
+      (change)="onWindDownChange($event)"
+    />
+    <input
+      type="text"
+      class="note-input"
+      placeholder="Note"
+      maxlength="50"
+      [value]="windNote"
+      (input)="onWindNoteChange($event)"
+    />
+    <div class="note-count">{{ windNote.length }}/{{ noteMax }}</div>
+  </div>
+</div>

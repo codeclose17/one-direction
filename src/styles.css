@@ -1,0 +1,423 @@
+/* Global styles — Binge Counter dark theme */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: #161826;
+  color: #e9e9ed;
+  font-family: system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+/* ---- Shared layout ---- */
+.content-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  background: #161826;
+  min-height: 0;
+}
+
+.section-title {
+  color: #8a8a99;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.section-subtitle {
+  color: #6f6f7e;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+/* ---- Today tab: scroll container ---- */
+.counter-display {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 20px;
+  gap: 20px;
+  overflow-y: auto;
+}
+
+/* ---- Date navigator (Today tab) ---- */
+.date-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.date-nav-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+}
+
+.date-nav-label {
+  font-size: 15px;
+  font-weight: 500;
+  color: #e9e9ed;
+}
+
+.date-nav-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+.btn-date-arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid #2a2a3a;
+  background: transparent;
+  color: #9184d9;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.btn-date-arrow:hover:not(:disabled) {
+  background: rgba(145, 132, 217, 0.08);
+  border-color: #9184d9;
+}
+
+.btn-date-arrow:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ---- Entry section (Today tab: Move / Wake / Wind-down) ---- */
+.entry-section {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  background: #1a1a28;
+  border-radius: 8px;
+  border-left: 2px solid #9184d9;
+}
+
+.toggle-row {
+  display: flex;
+  gap: 8px;
+}
+
+.toggle-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 8px;
+  border-radius: 6px;
+  border: 1px solid #2a2a3a;
+  background: transparent;
+  color: #b8b8c4;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.toggle-btn:hover {
+  border-color: #9184d9;
+}
+
+.toggle-btn.toggle-active {
+  background: rgba(145, 132, 217, 0.16);
+  border-color: #9184d9;
+  color: #9184d9;
+  font-weight: 500;
+}
+
+.toggle-check {
+  color: #6fcf97;
+  font-weight: 600;
+  width: 12px;
+  display: inline-block;
+}
+
+.config-input {
+  width: 100%;
+  padding: 8px;
+  background: #161826;
+  border: 1px solid #2a2a3a;
+  border-radius: 6px;
+  color: #e9e9ed;
+  font-size: 16px;
+  font-family: system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+}
+
+.note-input {
+  width: 100%;
+  padding: 8px 10px;
+  background: #161826;
+  border: 1px solid #2a2a3a;
+  border-radius: 6px;
+  color: #e9e9ed;
+  font-size: 14px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.note-input::placeholder {
+  color: #4a4a5a;
+}
+
+.note-count {
+  font-size: 10px;
+  color: #6f6f7e;
+  text-align: right;
+}
+
+/* ---- Week tab: navigation + glance cards ---- */
+.week-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.week-nav-label {
+  margin-bottom: 0;
+  min-width: 140px;
+  text-align: center;
+}
+
+.glance-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.glance-card {
+  padding: 14px;
+  background: #1a1a28;
+  border-radius: 8px;
+  border-left: 2px solid #2a2a3a;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.glance-card:hover {
+  background: #22222f;
+}
+
+.glance-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.glance-day-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #e9e9ed;
+}
+
+.glance-date {
+  font-size: 11px;
+  color: #6f6f7e;
+}
+
+.glance-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.glance-tag {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  border: 1px solid #2a2a3a;
+  color: #4a4a5a;
+}
+
+.glance-tag-on {
+  border-color: #6fcf97;
+  color: #6fcf97;
+  background: rgba(111, 207, 151, 0.1);
+}
+
+.glance-time {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #b8b8c4;
+  font-variant-numeric: tabular-nums;
+}
+
+.glance-note {
+  font-size: 12px;
+  color: #8a8a99;
+  line-height: 1.4;
+  padding-left: 2px;
+  word-break: break-word;
+}
+
+.times-icon {
+  font-size: 11px;
+  width: 12px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.wake-icon {
+  color: #c98500;
+}
+
+.wind-icon {
+  color: #008300;
+}
+
+/* ---- Month tab: calendar grid ---- */
+.month-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.month-dow-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 10px;
+  color: #6f6f7e;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 4px;
+}
+
+.month-week-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.month-cell {
+  aspect-ratio: 1;
+  min-height: 44px;
+  border-radius: 6px;
+  background: #1a1a28;
+  border: 1px solid #2a2a3a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.month-cell:hover {
+  background: #22222f;
+}
+
+.month-cell-empty {
+  background: transparent;
+  border: none;
+  cursor: default;
+}
+
+.month-cell-today {
+  border-color: #9184d9;
+}
+
+.month-cell-future {
+  color: #4a4a5a;
+  cursor: default;
+}
+
+.month-cell-future:hover {
+  background: #1a1a28;
+}
+
+.month-cell-num {
+  font-size: 12px;
+  color: #b8b8c4;
+  font-variant-numeric: tabular-nums;
+}
+
+.month-cell-future .month-cell-num {
+  color: #4a4a5a;
+}
+
+.month-cell-dots {
+  display: flex;
+  gap: 3px;
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #2a2a3a;
+}
+
+.dot-move.dot-on {
+  background: #6fcf97;
+}
+
+.dot-wake.dot-on {
+  background: #c98500;
+}
+
+.dot-wind.dot-on {
+  background: #008300;
+}
+
+.heatmap-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 11px;
+  color: #8a8a99;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .month-cell {
+    min-height: 36px;
+  }
+}

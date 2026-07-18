@@ -1,0 +1,39 @@
+<div class="container">
+  <div class="content-area">
+    @switch (ui.activeTab) {
+      @case ('today') {
+        <app-today />
+      }
+      @case ('week') {
+        <app-week />
+      }
+      @case ('month') {
+        <app-month />
+      }
+    }
+  </div>
+
+  <div class="tabs-container">
+    <button
+      class="tab-button"
+      [class.active]="ui.activeTab === 'today'"
+      (click)="ui.switchTab('today')"
+    >
+      Today
+    </button>
+    <button
+      class="tab-button"
+      [class.active]="ui.activeTab === 'week'"
+      (click)="ui.switchTab('week')"
+    >
+      Week
+    </button>
+    <button
+      class="tab-button"
+      [class.active]="ui.activeTab === 'month'"
+      (click)="ui.switchTab('month')"
+    >
+      Month
+    </button>
+  </div>
+</div>
